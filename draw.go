@@ -48,6 +48,12 @@ func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		m.backup()
 	case tea.MouseMsg:
+		if msg.Y < 0 || msg.Y >= len(m.canvas) || msg.X < 0 || msg.X >= len(m.canvas[msg.Y]) {
+			if msg.Type == tea.MouseRelease {
+				m.anchorReset()
+			}
+			return m, nil
+		}
 		switch msg.Type {
 		case tea.MouseRelease:
 			// If the mouse is released at the same position as the anchor,
